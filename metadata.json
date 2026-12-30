@@ -1,0 +1,6 @@
+{
+  "name": "מאפיית המילים - Word Bakery",
+  "description": "משחק עברית חינוכי, צבעוני וכיפי לילדי בית ספר יסודי (כיתות א'–ו'): הרכבת מילים, אותיות מבלבלות, חרוזים, שורשים, חנות שדרוגים ואלבום עוגיות הזהב.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

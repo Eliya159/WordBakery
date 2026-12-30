@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Rubik", "Heebo", system-ui, sans-serif;
+  --font-body: "Heebo", "Rubik", system-ui, sans-serif;
+}
+
+:root,
+[data-theme="rustic"] {
+  --bg-top: #FFF8EC;
+  --bg-bottom: #FCEBD2;
+  --wall-tile: rgba(215, 173, 134, 0.16);
+  --awning-a: #F48FB1;
+  --awning-b: #FFFDF8;
+  --awning-trim: #D96B90;
+  --counter-top: #E6A96E;
+  --counter-front: #C07F45;
+  --counter-dark: #7B4C27;
+  --surface: #FFFDF8;
+  --surface-alt: #FFF3DD;
+  --surface-border: #E5C8A3;
+  --ink: #4E342E;
+  --ink-muted: #7C5C50;
+  --accent: #E85D88;
+  --accent-dark: #C23C66;
+  --butter: #FFE082;
+  --butter-dark: #E0A800;
+  --sky: #81D4FA;
+  --sky-dark: #2892C7;
+  --mint: #4CAF50;
+  --mint-soft: #E8F5E9;
+  --cookie-bg: #F6CF92;
+  --cookie-edge: #C98B41;
+  --cookie-ink: #4A2B11;
+  --hud-bg: rgba(255, 253, 248, 0.92);
+  --hud-border: #E5C8A3;
+}
+
+[data-theme="space"] {
+  --bg-top: #1D2345;
+  --bg-bottom: #2E285E;
+  --wall-tile: rgba(160, 196, 255, 0.1);
+  --awning-a: #7E57C2;
+  --awning-b: #B3E5FC;
+  --awning-trim: #512DA8;
+  --counter-top: #5C6BC0;
+  --counter-front: #3949AB;
+  --counter-dark: #1A237E;
+  --surface: #F7F5FF;
+  --surface-alt: #ECE8FF;
+  --surface-border: #B3A6E8;
+  --ink: #2A2454;
+  --ink-muted: #5A5289;
+  --accent: #EC407A;
+  --accent-dark: #AD1457;
+  --butter: #FFE082;
+  --butter-dark: #C79100;
+  --sky: #4DD0E1;
+  --sky-dark: #00838F;
+  --mint: #26A69A;
+  --mint-soft: #E0F2F1;
+  --cookie-bg: #E8D5FF;
+  --cookie-edge: #7E57C2;
+  --cookie-ink: #261B52;
+  --hud-bg: rgba(247, 245, 255, 0.94);
+  --hud-border: #B3A6E8;
+}
+
+[data-theme="forest"] {
+  --bg-top: #EBF5E8;
+  --bg-bottom: #D3E8CF;
+  --wall-tile: rgba(94, 140, 97, 0.14);
+  --awning-a: #E57373;
+  --awning-b: #FFFBF0;
+  --awning-trim: #C64949;
+  --counter-top: #C79A6B;
+  --counter-front: #9C6F44;
+  --counter-dark: #5A3B1E;
+  --surface: #FFFDF6;
+  --surface-alt: #F3F8EE;
+  --surface-border: #BDD3B4;
+  --ink: #2F4429;
+  --ink-muted: #536D4B;
+  --accent: #D9534F;
+  --accent-dark: #A93226;
+  --butter: #FFD54F;
+  --butter-dark: #C69500;
+  --sky: #80CBC4;
+  --sky-dark: #2E7D73;
+  --mint: #388E3C;
+  --mint-soft: #E8F5E9;
+  --cookie-bg: #F2D29B;
+  --cookie-edge: #A97A35;
+  --cookie-ink: #3E2A12;
+  --hud-bg: rgba(255, 253, 246, 0.94);
+  --hud-border: #BDD3B4;
+}
+
+[data-theme="gelato"] {
+  --bg-top: #E9F7FF;
+  --bg-bottom: #FCE4EC;
+  --wall-tile: rgba(100, 181, 246, 0.13);
+  --awning-a: #4FC3F7;
+  --awning-b: #FFFDF7;
+  --awning-trim: #0288D1;
+  --counter-top: #F8BBD0;
+  --counter-front: #F08FB2;
+  --counter-dark: #A64D6D;
+  --surface: #FFFFFF;
+  --surface-alt: #F2FAFF;
+  --surface-border: #B3DDF5;
+  --ink: #3F2C27;
+  --ink-muted: #6C524B;
+  --accent: #FF7043;
+  --accent-dark: #D84315;
+  --butter: #FFE082;
+  --butter-dark: #D49A00;
+  --sky: #81D4FA;
+  --sky-dark: #0277BD;
+  --mint: #66BB6A;
+  --mint-soft: #E8F5E9;
+  --cookie-bg: #FCE3BA;
+  --cookie-edge: #CE9147;
+  --cookie-ink: #4A2C12;
+  --hud-bg: rgba(255, 255, 255, 0.94);
+  --hud-border: #B3DDF5;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.bakery-wall-pattern {
+  background-image:
+    linear-gradient(to right, var(--wall-tile) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--wall-tile) 1px, transparent 1px),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background-size: 56px 36px, 56px 36px, 100% 100%;
+}
+
+.awning-stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--awning-a) 0px,
+    var(--awning-a) 44px,
+    var(--awning-b) 44px,
+    var(--awning-b) 88px
+  );
+}
+
+.cookie-tile {
+  background: radial-gradient(circle at 30% 25%, #fff8eb 0%, var(--cookie-bg) 42%, var(--cookie-bg) 100%);
+  border: 3px solid var(--cookie-edge);
+  color: var(--cookie-ink);
+  box-shadow: 0 5px 0 var(--cookie-edge), 0 8px 14px rgba(78, 52, 46, 0.14);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease, box-shadow 120ms ease;
+}
+
+.cookie-tile:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 0 var(--cookie-edge), 0 12px 18px rgba(78, 52, 46, 0.18);
+}
+
+.cookie-tile:active:not(:disabled) {
+  transform: translateY(3px) scale(0.97);
+  box-shadow: 0 2px 0 var(--cookie-edge);
+}
+
+.tactile-btn {
+  transition: transform 130ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 130ms ease, filter 130ms ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes float-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-4px);
+  }
+}
+
+@keyframes cookie-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-8px) rotate(-2deg);
+  }
+  38% {
+    transform: translateX(8px) rotate(2deg);
+  }
+  58% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  78% {
+    transform: translateX(5px) rotate(1deg);
+  }
+}
+
+@keyframes bake-pop {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.2;
+  }
+  55% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes coin-rise {
+  0% {
+    transform: translateY(10px) scale(0.7);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.08);
+  }
+  100% {
+    transform: translateY(-58px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes heart-float {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1.05);
+  }
+  100% {
+    transform: translateY(-52px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-38px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes customer-enter {
+  0% {
+    transform: translateX(36px) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes star-burst {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 40px), var(--ty, -45px)) scale(1.1) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  0% {
+    transform: scale(0.94) translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.anim-float {
+  animation: float-bob 3.4s ease-in-out infinite;
+}
+
+.anim-sway {
+  animation: gentle-sway 4.2s ease-in-out infinite;
+}
+
+.anim-shake {
+  animation: cookie-shake 360ms ease-in-out;
+}
+
+.anim-bake-pop {
+  animation: bake-pop 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-coin-rise {
+  animation: coin-rise 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-heart {
+  animation: heart-float 1050ms ease-out forwards;
+}
+
+.anim-steam {
+  animation: steam-rise 2.8s ease-out infinite;
+}
+
+.anim-customer-enter {
+  animation: customer-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-star-burst {
+  animation: star-burst 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-modal-in {
+  animation: modal-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes speaking-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 0.85;
+  }
+}
+
+.anim-speaking {
+  animation: speaking-pulse 900ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-sway,
+  .anim-steam,
+  .anim-speaking {
+    animation: none !important;
+  }
+}
